@@ -1,0 +1,66 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<title>Puzzle Live</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}
+canvas{display:block;margin:0 auto;height:100vh;width:calc(100vh*9/16)}</style></head>
+<body><canvas id="c" width="720" height="1280"></canvas>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+const W=720,H=1280,CYCLE=14;
+let catalog=[],used=new Set(),cur=null,imgs={},startT=performance.now();
+const audio=new Audio('puzzle-assets/audio-old-subscribe.wav');audio.preload='auto';
+function img(src){if(!imgs[src]){const i=new Image();i.src=src;imgs[src]=i;}return imgs[src];}
+const cry=img('puzzle-assets/characters/crying-sheet.webp'),happy=img('puzzle-assets/characters/happy.webp');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function newPuzzle(){
+  for(let tries=0;tries<200;tries++){
+    const [cat,files]=catalog[Math.floor(Math.random()*catalog.length)];
+    const pick=shuffle([...files]).slice(0,4);
+    const key=cat+'/'+pick.join(',');
+    if(used.has(key))continue;used.add(key);
+    cur={cat,items:pick.map(f=>img(`puzzle-assets/bank/${cat}/${f}`))};
+    return;
+  }
+  used.clear();newPuzzle();
+}
+function half(im,dx,dy,w,h,side){
+  if(!im.complete||!im.naturalWidth)return;
+  const sw=im.naturalWidth/2;
+  x.drawImage(im,side==='L'?0:sw,0,sw,im.naturalHeight,dx,dy,w,h);
+}
+function draw(t){
+  // sky + grass
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#38bdf8');g.addColorStop(.72,'#bae6fd');g.addColorStop(.72,'#4ade80');g.addColorStop(1,'#16a34a');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='rgba(255,255,255,.9)';
+  [[110,90,60],[560,140,75],[330,60,45]].forEach(([cx,cy,r])=>{x.beginPath();x.arc(cx,cy,r,0,7);x.arc(cx+r*.8,cy+8,r*.7,0,7);x.fill();});
+  if(!cur){requestAnimationFrame(draw);return;}
+  const e=((t-startT)/1000)%CYCLE;
+  if(e<0.05&&draw.last>1){newPuzzle();audio.currentTime=0;audio.play().catch(()=>{});}
+  draw.last=e;
+  const rows=[210,470,730,990],sz=230;
+  // left halves
+  cur.items.forEach((im,i)=>half(im,60,rows[i]-sz/2,sz/2,sz,'L'));
+  // moving right half: tries rows 0,1,2 then correct row 3
+  const stops=[1.2,4.2,7.2,10.2];let row=3,prog=1;
+  for(let i=0;i<4;i++){if(e<stops[i]+1.6){row=i;prog=Math.min(1,Math.max(0,(e-stops[i])/0.7));break;}}
+  const fromX=W+40,toX=60+sz/2;
+  const mx=fromX+(toX-fromX)*prog,my=rows[row]-sz/2;
+  half(cur.items[3],mx,my,sz/2,sz,'R');
+  const settled=prog>=1;
+  if(settled&&row<3){ // mismatch: red X + crying
+    x.strokeStyle='#ef4444';x.lineWidth=26;x.lineCap='round';
+    x.beginPath();x.moveTo(330,rows[row]-80);x.lineTo(490,rows[row]+80);x.moveTo(490,rows[row]-80);x.lineTo(330,rows[row]+80);x.stroke();
+    if(cry.complete)x.drawImage(cry,470,rows[row]-40,220,220);
+  }
+  if(settled&&row===3){ // match: green tick + happy + confetti
+    x.strokeStyle='#22c55e';x.lineWidth=30;x.lineCap='round';x.lineJoin='round';
+    x.beginPath();x.moveTo(320,rows[3]);x.lineTo(400,rows[3]+80);x.lineTo(540,rows[3]-90);x.stroke();
+    if(happy.complete)x.drawImage(happy,470,rows[3]-160,230,230);
+    const cols=['#ef4444','#f59e0b','#22c55e','#3b82f6','#ec4899'];
+    for(let i=0;i<70;i++){x.fillStyle=cols[i%5];const px=(i*97+e*160)%W,py=(i*61+e*320)%H;x.fillRect(px,py,12,18);}
+  }
+  requestAnimationFrame(draw);
+}
+fetch('puzzle-assets/catalog.json').then(r=>r.json()).then(c=>{catalog=c;newPuzzle();
+  audio.play().catch(()=>{});startT=performance.now();requestAnimationFrame(draw);});
+</script></body></html>

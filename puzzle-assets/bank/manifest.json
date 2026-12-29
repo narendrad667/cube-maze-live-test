@@ -1,0 +1,682 @@
+{
+ "animals/elephant": {
+  "file": "assets/bank/animals/elephant.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "animals/lion": {
+  "file": "assets/bank/animals/lion.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "animals/panda": {
+  "file": "assets/bank/animals/panda.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "animals/rabbit": {
+  "file": "assets/bank/animals/rabbit.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "birds/flamingo": {
+  "file": "assets/bank/birds/flamingo.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "birds/owl": {
+  "file": "assets/bank/birds/owl.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "birds/parrot": {
+  "file": "assets/bank/birds/parrot.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "birds/penguin": {
+  "file": "assets/bank/birds/penguin.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "camping/backpack": {
+  "file": "assets/bank/camping/backpack.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "camping/campfire": {
+  "file": "assets/bank/camping/campfire.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "camping/lantern": {
+  "file": "assets/bank/camping/lantern.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "camping/tent": {
+  "file": "assets/bank/camping/tent.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "christmas/christmas-tree": {
+  "file": "assets/bank/christmas/christmas-tree.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "christmas/gift-box": {
+  "file": "assets/bank/christmas/gift-box.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "christmas/reindeer-christmas": {
+  "file": "assets/bank/christmas/reindeer-christmas.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "christmas/santa": {
+  "file": "assets/bank/christmas/santa.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "clothes/dress": {
+  "file": "assets/bank/clothes/dress.png",
+  "style": "glossy 3D cartoon",
+  "used": 2
+ },
+ "clothes/gloves": {
+  "file": "assets/bank/clothes/gloves.png",
+  "style": "glossy 3D cartoon",
+  "used": 2
+ },
+ "clothes/hat": {
+  "file": "assets/bank/clothes/hat.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "clothes/jacket": {
+  "file": "assets/bank/clothes/jacket.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "clothes/scarf": {
+  "file": "assets/bank/clothes/scarf.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "clothes/sneaker": {
+  "file": "assets/bank/clothes/sneaker.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "clothes/socks": {
+  "file": "assets/bank/clothes/socks.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "clothes/t-shirt": {
+  "file": "assets/bank/clothes/t-shirt.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "construction/bulldozer": {
+  "file": "assets/bank/construction/bulldozer.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "construction/cement-mixer": {
+  "file": "assets/bank/construction/cement-mixer.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "construction/crane-truck": {
+  "file": "assets/bank/construction/crane-truck.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "construction/dump-truck": {
+  "file": "assets/bank/construction/dump-truck.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "construction/excavator": {
+  "file": "assets/bank/construction/excavator.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "construction/forklift": {
+  "file": "assets/bank/construction/forklift.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "construction/steamroller": {
+  "file": "assets/bank/construction/steamroller.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "construction/tractor": {
+  "file": "assets/bank/construction/tractor.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "desserts/brownie": {
+  "file": "assets/bank/desserts/brownie.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "desserts/cake": {
+  "file": "assets/bank/desserts/cake.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "desserts/candy": {
+  "file": "assets/bank/desserts/candy.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "desserts/chocolate": {
+  "file": "assets/bank/desserts/chocolate.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "desserts/cookie": {
+  "file": "assets/bank/desserts/cookie.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "desserts/cupcake": {
+  "file": "assets/bank/desserts/cupcake.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "desserts/jelly": {
+  "file": "assets/bank/desserts/jelly.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "desserts/lollipop": {
+  "file": "assets/bank/desserts/lollipop.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "fairytale/castle": {
+  "file": "assets/bank/fairytale/castle.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "fairytale/crown": {
+  "file": "assets/bank/fairytale/crown.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "fairytale/dragon": {
+  "file": "assets/bank/fairytale/dragon.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "fairytale/fairy": {
+  "file": "assets/bank/fairytale/fairy.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "fairytale/knight": {
+  "file": "assets/bank/fairytale/knight.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "fairytale/mermaid": {
+  "file": "assets/bank/fairytale/mermaid.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "fairytale/unicorn": {
+  "file": "assets/bank/fairytale/unicorn.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "fairytale/wizard": {
+  "file": "assets/bank/fairytale/wizard.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "farm-animals/chicken": {
+  "file": "assets/bank/farm-animals/chicken.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "farm-animals/cow": {
+  "file": "assets/bank/farm-animals/cow.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "farm-animals/donkey": {
+  "file": "assets/bank/farm-animals/donkey.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "farm-animals/duck": {
+  "file": "assets/bank/farm-animals/duck.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "farm-animals/goat": {
+  "file": "assets/bank/farm-animals/goat.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "farm-animals/horse": {
+  "file": "assets/bank/farm-animals/horse.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "farm-animals/pig": {
+  "file": "assets/bank/farm-animals/pig.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "farm-animals/sheep": {
+  "file": "assets/bank/farm-animals/sheep.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "flowers/daisy": {
+  "file": "assets/bank/flowers/daisy.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "flowers/lily": {
+  "file": "assets/bank/flowers/lily.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "flowers/lotus": {
+  "file": "assets/bank/flowers/lotus.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "flowers/marigold": {
+  "file": "assets/bank/flowers/marigold.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "flowers/orchid": {
+  "file": "assets/bank/flowers/orchid.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "flowers/rose": {
+  "file": "assets/bank/flowers/rose.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "flowers/sunflower": {
+  "file": "assets/bank/flowers/sunflower.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "flowers/tulip": {
+  "file": "assets/bank/flowers/tulip.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "food/burger": {
+  "file": "assets/bank/food/burger.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "food/donut": {
+  "file": "assets/bank/food/donut.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "food/ice-cream": {
+  "file": "assets/bank/food/ice-cream.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "food/pizza": {
+  "file": "assets/bank/food/pizza.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "fruits/apple": {
+  "file": "assets/bank/fruits/apple.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "fruits/banana": {
+  "file": "assets/bank/fruits/banana.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "fruits/orange": {
+  "file": "assets/bank/fruits/orange.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "fruits/watermelon": {
+  "file": "assets/bank/fruits/watermelon.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "instruments/drum": {
+  "file": "assets/bank/instruments/drum.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "instruments/flute": {
+  "file": "assets/bank/instruments/flute.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "instruments/guitar": {
+  "file": "assets/bank/instruments/guitar.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "instruments/harp": {
+  "file": "assets/bank/instruments/harp.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "instruments/piano": {
+  "file": "assets/bank/instruments/piano.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "instruments/saxophone": {
+  "file": "assets/bank/instruments/saxophone.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "instruments/trumpet": {
+  "file": "assets/bank/instruments/trumpet.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "instruments/violin": {
+  "file": "assets/bank/instruments/violin.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "kitchen/blender": {
+  "file": "assets/bank/kitchen/blender.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "kitchen/frying-pan": {
+  "file": "assets/bank/kitchen/frying-pan.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "kitchen/teapot": {
+  "file": "assets/bank/kitchen/teapot.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "kitchen/toaster": {
+  "file": "assets/bank/kitchen/toaster.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "school/backpack-school": {
+  "file": "assets/bank/school/backpack-school.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "school/crayons": {
+  "file": "assets/bank/school/crayons.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "school/globe": {
+  "file": "assets/bank/school/globe.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "school/pencil": {
+  "file": "assets/bank/school/pencil.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "sea-animals/crab": {
+  "file": "assets/bank/sea-animals/crab.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "sea-animals/dolphin": {
+  "file": "assets/bank/sea-animals/dolphin.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "sea-animals/octopus": {
+  "file": "assets/bank/sea-animals/octopus.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "sea-animals/seahorse": {
+  "file": "assets/bank/sea-animals/seahorse.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "sea-animals/shark": {
+  "file": "assets/bank/sea-animals/shark.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "sea-animals/starfish": {
+  "file": "assets/bank/sea-animals/starfish.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "sea-animals/turtle": {
+  "file": "assets/bank/sea-animals/turtle.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "sea-animals/whale": {
+  "file": "assets/bank/sea-animals/whale.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "space/astronaut": {
+  "file": "assets/bank/space/astronaut.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "space/earth": {
+  "file": "assets/bank/space/earth.png",
+  "style": "glossy 3D cartoon",
+  "used": 2
+ },
+ "space/moon": {
+  "file": "assets/bank/space/moon.png",
+  "style": "glossy 3D cartoon",
+  "used": 3
+ },
+ "space/rocket-moon": {
+  "file": "assets/bank/space/rocket-moon.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "space/saturn": {
+  "file": "assets/bank/space/saturn.png",
+  "style": "glossy 3D cartoon",
+  "used": 2
+ },
+ "space/star": {
+  "file": "assets/bank/space/star.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "space/telescope": {
+  "file": "assets/bank/space/telescope.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "space/ufo": {
+  "file": "assets/bank/space/ufo.png",
+  "style": "glossy 3D cartoon",
+  "used": 3
+ },
+ "sports/american-football": {
+  "file": "assets/bank/sports/american-football.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "sports/baseball": {
+  "file": "assets/bank/sports/baseball.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "sports/basketball": {
+  "file": "assets/bank/sports/basketball.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "sports/bat": {
+  "file": "assets/bank/sports/bat.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "sports/golf-club": {
+  "file": "assets/bank/sports/golf-club.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "sports/hockey-stick": {
+  "file": "assets/bank/sports/hockey-stick.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "sports/soccer": {
+  "file": "assets/bank/sports/soccer.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "sports/tennis-racket": {
+  "file": "assets/bank/sports/tennis-racket.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "vegetables/broccoli": {
+  "file": "assets/bank/vegetables/broccoli.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "vegetables/carrot": {
+  "file": "assets/bank/vegetables/carrot.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "vegetables/corn": {
+  "file": "assets/bank/vegetables/corn.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "vegetables/onion": {
+  "file": "assets/bank/vegetables/onion.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "vegetables/pepper": {
+  "file": "assets/bank/vegetables/pepper.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "vegetables/potato": {
+  "file": "assets/bank/vegetables/potato.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "vegetables/pumpkin": {
+  "file": "assets/bank/vegetables/pumpkin.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "vegetables/tomato": {
+  "file": "assets/bank/vegetables/tomato.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "vehicles/airplane": {
+  "file": "assets/bank/vehicles/airplane.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "vehicles/bicycle": {
+  "file": "assets/bank/vehicles/bicycle.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "vehicles/bus": {
+  "file": "assets/bank/vehicles/bus.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "vehicles/helicopter": {
+  "file": "assets/bank/vehicles/helicopter.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "vehicles/sailboat": {
+  "file": "assets/bank/vehicles/sailboat.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "vehicles/scooter": {
+  "file": "assets/bank/vehicles/scooter.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "vehicles/train": {
+  "file": "assets/bank/vehicles/train.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "vehicles/truck": {
+  "file": "assets/bank/vehicles/truck.png",
+  "style": "glossy 3D cartoon",
+  "used": 0
+ },
+ "weather/rain-cloud": {
+  "file": "assets/bank/weather/rain-cloud.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "weather/rainbow": {
+  "file": "assets/bank/weather/rainbow.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "weather/snowflake": {
+  "file": "assets/bank/weather/snowflake.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "weather/sun": {
+  "file": "assets/bank/weather/sun.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "winter/mittens-winter": {
+  "file": "assets/bank/winter/mittens-winter.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "winter/scarf-winter": {
+  "file": "assets/bank/winter/scarf-winter.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "winter/snowball": {
+  "file": "assets/bank/winter/snowball.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ },
+ "winter/snowman-winter": {
+  "file": "assets/bank/winter/snowman-winter.png",
+  "style": "glossy 3D cartoon",
+  "used": 1
+ }
+}

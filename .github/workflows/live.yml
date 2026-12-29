@@ -3,8 +3,14 @@ on:
   workflow_dispatch:
     inputs:
       minutes:
-        description: "Stream minutes (max 330)"
+        description: "Stream minutes per part (max 330)"
         default: "30"
+      game:
+        description: "puzzle or cube"
+        default: "puzzle"
+      parts:
+        description: "1 or 2 parts"
+        default: "1"
 jobs:
   live:
     runs-on: ubuntu-latest
@@ -20,6 +26,7 @@ jobs:
         env:
           YT_STREAM_KEY: ${{ secrets.YT_STREAM_KEY }}
           MINUTES: ${{ inputs.minutes }}
+          GAME: ${{ inputs.game }}
         run: |
           set -e
           if [ -z "$YT_STREAM_KEY" ]; then echo "YT_STREAM_KEY secret missing"; exit 1; fi
@@ -29,10 +36,50 @@ jobs:
           Xvfb :99 -screen 0 720x1280x24 &
           export DISPLAY=:99
           sleep 2
+          if [ "$GAME" = "cube" ]; then PAGE="index.html?auto=1"; else PAGE="puzzle-live.html"; fi
           CHROME=$(command -v google-chrome || command -v chromium-browser || command -v chromium)
           "$CHROME" --no-sandbox --disable-dev-shm-usage --no-first-run --no-default-browser-check --disable-extensions --disable-features=Translate --autoplay-policy=no-user-gesture-required \
             --window-size=720,1280 --window-position=0,0 --kiosk \
-            "file://$PWD/index.html?auto=1" &
+            "file://$PWD/$PAGE" &
+          sleep 12
+          SECONDS_TOTAL=$((MINUTES*60))
+          ffmpeg -y -f x11grab -video_size 720x1280 -framerate 30 -i :99 \
+            -f pulse -i game.monitor \
+            -t $SECONDS_TOTAL \
+            -c:v libx264 -preset veryfast -b:v 4500k -maxrate 4500k -bufsize 9000k -pix_fmt yuv420p -g 60 \
+            -c:a aac -b:a 128k -ar 44100 \
+            -f flv "rtmp://a.rtmp.youtube.com/live2/$YT_STREAM_KEY"
+  live2:
+    needs: live
+    if: ${{ inputs.parts == '2' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg xvfb pulseaudio > /dev/null
+          google-chrome --version || chromium-browser --version || chromium --version
+      - name: Stream game to YouTube
+        env:
+          YT_STREAM_KEY: ${{ secrets.YT_STREAM_KEY }}
+          MINUTES: ${{ inputs.minutes }}
+          GAME: ${{ inputs.game }}
+        run: |
+          set -e
+          if [ -z "$YT_STREAM_KEY" ]; then echo "YT_STREAM_KEY secret missing"; exit 1; fi
+          pulseaudio --start --exit-idle-time=-1 || true
+          pactl load-module module-null-sink sink_name=game sink_properties=device.description=game || true
+          pactl set-default-sink game || true
+          Xvfb :99 -screen 0 720x1280x24 &
+          export DISPLAY=:99
+          sleep 2
+          if [ "$GAME" = "cube" ]; then PAGE="index.html?auto=1"; else PAGE="puzzle-live.html"; fi
+          CHROME=$(command -v google-chrome || command -v chromium-browser || command -v chromium)
+          "$CHROME" --no-sandbox --disable-dev-shm-usage --no-first-run --no-default-browser-check --disable-extensions --disable-features=Translate --autoplay-policy=no-user-gesture-required \
+            --window-size=720,1280 --window-position=0,0 --kiosk \
+            "file://$PWD/$PAGE" &
           sleep 12
           SECONDS_TOTAL=$((MINUTES*60))
           ffmpeg -y -f x11grab -video_size 720x1280 -framerate 30 -i :99 \
