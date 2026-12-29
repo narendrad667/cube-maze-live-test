@@ -1,0 +1,31 @@
+name: bhajan-live
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        default: "300"
+  workflow_run:
+    workflows: ["bhajan-live"]
+    types: [completed]
+concurrency:
+  group: bhajan-live
+  cancel-in-progress: false
+jobs:
+  live:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Stream Hanuman Chalisa loop
+        env:
+          KEY: ${{ secrets.BHAJAN_STREAM_KEY }}
+          MINUTES: ${{ inputs.minutes || '300' }}
+        run: |
+          if [ -z "$KEY" ]; then echo "BHAJAN_STREAM_KEY missing"; exit 1; fi
+          ffmpeg -re -stream_loop -1 -i bhajan/hanuman.mp4 -stream_loop -1 -i bhajan/chalisa.mp3 \
+            -map 0:v -map 1:a -vf scale=2560:1440:flags=lanczos -t $((MINUTES*60)) \
+            -c:v libx264 -preset veryfast -b:v 12000k -maxrate 12000k -bufsize 24000k -pix_fmt yuv420p -g 60 -r 30 \
+            -c:a aac -b:a 192k -ar 44100 -f flv "rtmp://a.rtmp.youtube.com/live2/$KEY"
