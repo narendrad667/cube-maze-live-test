@@ -21,17 +21,17 @@
   body.playing #stage { top: var(--headerH); }
   #game {
     display: block;
-    width: min(100vw, calc(100vh * 16 / 9));
-    height: min(100vh, calc(100vw * 9 / 16));
-    width: min(100vw, calc(100dvh * 16 / 9));
-    height: min(100dvh, calc(100vw * 9 / 16));
+    width: min(100vw, calc(100vh * 9 / 16));
+    height: min(100vh, calc(100vw * 16 / 9));
+    width: min(100vw, calc(100dvh * 9 / 16));
+    height: min(100dvh, calc(100vw * 16 / 9));
     background: #111;
   }
   body.playing #game {
-    width: min(100vw, calc((100vh - var(--headerH)) * 16 / 9));
-    height: min(calc(100vh - var(--headerH)), calc(100vw * 9 / 16));
-    width: min(100vw, calc((100dvh - var(--headerH)) * 16 / 9));
-    height: min(calc(100dvh - var(--headerH)), calc(100vw * 9 / 16));
+    width: min(100vw, calc((100vh - var(--headerH)) * 9 / 16));
+    height: min(calc(100vh - var(--headerH)), calc(100vw * 16 / 9));
+    width: min(100vw, calc((100dvh - var(--headerH)) * 9 / 16));
+    height: min(calc(100dvh - var(--headerH)), calc(100vw * 16 / 9));
   }
   #gear {
     position: fixed; top: .6rem; right: .6rem; z-index: 40;
@@ -208,7 +208,7 @@
 </head>
 <body>
 <div id="stage">
-  <canvas id="game" width="1280" height="720"></canvas>
+  <canvas id="game" width="720" height="1280"></canvas>
 </div>
 
 <header id="matchHeader" aria-label="Countries in this match">
@@ -270,7 +270,7 @@
      into the coloured exit chamber wins the match.
      ================================================================ */
   var CORE = (function () {
-    var COLS = 20, ROWS = 11;
+    var COLS = 11, ROWS = 20;
     var DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 
     var DEFS = [
@@ -513,7 +513,7 @@
   /* ===================== UI / RENDERING ===================== */
   var canvas = document.getElementById("game");
   var ctx = canvas.getContext("2d");
-  var W = 1280, H = 720;
+  var W = 720, H = 1280;
   var CELL = 64;
   var OX = (W - CORE.COLS * CELL) / 2;   /* 0: maze spans the full width */
   var OY = (H - CORE.ROWS * CELL) / 2;   /* 8 */
