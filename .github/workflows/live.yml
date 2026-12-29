@@ -30,7 +30,7 @@ jobs:
           export DISPLAY=:99
           sleep 2
           CHROME=$(command -v google-chrome || command -v chromium-browser || command -v chromium)
-          "$CHROME" --no-sandbox --disable-dev-shm-usage --autoplay-policy=no-user-gesture-required \
+          "$CHROME" --no-sandbox --disable-dev-shm-usage --no-first-run --no-default-browser-check --disable-extensions --disable-features=Translate --autoplay-policy=no-user-gesture-required \
             --window-size=720,1280 --window-position=0,0 --kiosk \
             "file://$PWD/index.html?auto=1" &
           sleep 12
