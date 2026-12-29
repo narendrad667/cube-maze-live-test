@@ -1583,5 +1583,13 @@
   });
 })();
 </script>
+<script>
+if(new URLSearchParams(location.search).has('auto')){
+ window.addEventListener('load',function(){setTimeout(function(){
+  ['Pick USA','Pick India','Pick UK','Pick Brazil'].forEach(function(l){var b=document.querySelector('[aria-label="'+l+'"]');if(b)b.click();});
+  setTimeout(function(){var s=document.getElementById('btnStart');if(s&&!s.disabled)s.click();},600);
+ },800);});
+}
+</script>
 </body>
 </html>
