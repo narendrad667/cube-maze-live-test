@@ -6,15 +6,12 @@ on:
         default: "300"
       key_secret:
         default: "BHAJAN_STREAM_KEY"
-  workflow_run:
-    workflows: ["bhajan-live"]
-    types: [completed]
 concurrency:
   group: bhajan-live
   cancel-in-progress: false
 jobs:
   live:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
