@@ -1,0 +1,33 @@
+name: ram-dhun-watchdog
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: ram-dhun-watchdog
+  cancel-in-progress: false
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Restart Ram Dhun live if encoder not running
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Start gate: 2027-01-02 05:00 IST = 2027-01-01 23:30 UTC. Before that, do nothing.
+          NOW=$(date -u +%s)
+          START=$(date -u -d "2027-01-01 23:30:00" +%s)
+          if [ "$NOW" -lt "$START" ]; then echo "Before 5 AM IST start gate, skipping"; exit 0; fi
+          ACTIVE=$(gh api "repos/${{ github.repository }}/actions/workflows/ram-dhun-live.yml/runs?per_page=20" \
+            --jq '[.workflow_runs[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="requested" or .status=="pending")] | length')
+          echo "Active ram-dhun-live runs: $ACTIVE"
+          if [ "$ACTIVE" -eq 0 ]; then
+            echo "Encoder band hai, turant dobara chalu kar raha hun"
+            gh workflow run ram-dhun-live.yml --repo "${{ github.repository }}" -f minutes=300
+          else
+            echo "Live encoder chal raha hai, kuch nahi karna"
+          fi

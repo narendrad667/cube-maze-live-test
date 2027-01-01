@@ -1,0 +1,29 @@
+name: ram-dhun-live
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        default: "300"
+concurrency:
+  group: ram-dhun-live
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Ram Dhun video
+        run: gh release download ram-dhun-v1 --pattern ram.mp4 --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Stream Ram Dhun loop to YouTube
+        env:
+          KEY: ${{ secrets.RAM_DHUN_STREAM_KEY }}
+          MINUTES: ${{ inputs.minutes || '300' }}
+        run: |
+          if [ -z "$KEY" ]; then echo "RAM_DHUN_STREAM_KEY missing"; exit 1; fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          ffmpeg -re -stream_loop -1 -i ram.mp4 -t $((MINUTES*60)) \
+            -c:v libx264 -preset veryfast -b:v 6000k -maxrate 6000k -bufsize 12000k -pix_fmt yuv420p -g 60 -r 30 \
+            -c:a aac -b:a 192k -ar 44100 -f flv "rtmp://a.rtmp.youtube.com/live2/$KEY"
