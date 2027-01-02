@@ -1,0 +1,24 @@
+name: rumble-news-live
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: minutes
+        default: "300"
+jobs:
+  stream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download news video
+        run: gh release download news-v1 --pattern news.mp4 --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Stream to Rumble
+        env:
+          RUMBLE_STREAM_KEY: ${{ secrets.RUMBLE_STREAM_KEY }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          SEC=$(( ${{ inputs.minutes }} * 60 ))
+          ffmpeg -re -stream_loop -1 -i news.mp4 -t $SEC -c:v libx264 -preset veryfast -b:v 3000k -maxrate 3000k -bufsize 6000k -pix_fmt yuv420p -r 30 -g 60 -keyint_min 60 -sc_threshold 0 -c:a aac -b:a 128k -ar 44100 -f flv "rtmp://rtmp.rumble.com/live/$RUMBLE_STREAM_KEY"
